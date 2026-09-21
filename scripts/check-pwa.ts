@@ -137,4 +137,8 @@ const updateBanner = readFileSync(resolve(process.cwd(), "src/components/PwaUpda
 assert.match(updateBanner, /새 버전이 있습니다/);
 assert.match(updateBanner, /updateServiceWorker\(true\)/);
 
+const appSource = readFileSync(resolve(process.cwd(), "src/App.tsx"), "utf8");
+assert.match(appSource, /<PwaUpdateBanner\s*\/>/);
+assert.doesNotMatch(appSource, /setTimeout\(\(\) => setPwaRegistrationReady\(true\), 3_000\)/);
+
 console.log(`✓ PWA manifest, 아이콘, 수동 업데이트, 오프라인 precache 검사 통과 (${cachedChordImages.length}개 코드 이미지)`);

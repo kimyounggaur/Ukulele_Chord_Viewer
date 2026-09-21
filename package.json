@@ -9,6 +9,7 @@
   "scripts": {
     "dev": "vite --host 127.0.0.1",
     "build": "tsc -b && vite build && npm run check:performance",
+    "build:vercel": "tsc -b && vite build --mode vercel && npm run check:performance && npm run check:vercel",
     "preview": "vite preview --host 127.0.0.1",
     "verify": "tsx scripts/verify-chords.ts",
     "optimize:images": "tsx scripts/optimize-chord-images.ts",
@@ -18,6 +19,7 @@
     "check:pwa": "tsx scripts/check-pwa.ts",
     "check:performance": "tsx scripts/check-performance.ts",
     "check:deploy": "tsx scripts/check-deploy.ts",
+    "check:vercel": "tsx scripts/check-vercel.ts",
     "check:layout": "tsx scripts/check-layout.ts",
     "check:a11y": "tsx scripts/check-a11y.ts",
     "test:search": "tsx scripts/test-search.ts",

@@ -146,7 +146,6 @@ function App() {
   const [addToSetChordId, setAddToSetChordId] = useState<string | null>(null);
   const [sharingSetId, setSharingSetId] = useState<string | null>(null);
   const [lessonAnnouncement, setLessonAnnouncement] = useState("");
-  const [pwaRegistrationReady, setPwaRegistrationReady] = useState(false);
   const focusNonceRef = useRef(0);
   const focusSearchAfterGridRef = useRef(false);
   const addToSetOpenerRef = useRef<HTMLButtonElement | null>(null);
@@ -163,11 +162,6 @@ function App() {
   const { recentChordIds, addRecentChord } = useRecentChords();
   const lessonSetsState = useLessonSets();
   const isOnline = useOnlineStatus();
-
-  useEffect(() => {
-    const timer = window.setTimeout(() => setPwaRegistrationReady(true), 3_000);
-    return () => window.clearTimeout(timer);
-  }, []);
 
   const chordMatch = matchPath({ path: "/c/:chordId", end: true }, location.pathname);
   const qualityMatch = matchPath({ path: "/q/:quality", end: true }, location.pathname);
@@ -642,11 +636,9 @@ function App() {
       <p className="sr-only" role="status" aria-live="polite" aria-atomic="true">
         {lessonAnnouncement}
       </p>
-      {pwaRegistrationReady ? (
-        <Suspense fallback={null}>
-          <PwaUpdateBanner />
-        </Suspense>
-      ) : null}
+      <Suspense fallback={null}>
+        <PwaUpdateBanner />
+      </Suspense>
     </AppShell>
   );
 }

@@ -48,7 +48,9 @@ function collectSourceFiles(directory: string): string[] {
 }
 
 const viteConfig = read(resolve(projectDirectory, "vite.config.ts"));
-assert.match(viteConfig, /const BASE_PATH\s*=\s*["']\/Ukulele_Chord_Viewer\/["']/);
+assert.match(viteConfig, /const GITHUB_PAGES_BASE_PATH\s*=\s*["']\/Ukulele_Chord_Viewer\/["']/);
+assert.match(viteConfig, /const VERCEL_BASE_PATH\s*=\s*["']\/["']/);
+assert.match(viteConfig, /mode === ["']vercel["']/);
 assert.match(viteConfig, /base:\s*BASE_PATH/);
 
 for (const directory of [publicDirectory, distDirectory]) {
@@ -77,6 +79,9 @@ for (const sourceFile of collectSourceFiles(resolve(projectDirectory, "src"))) {
 
 const sourceIndex = read(resolve(projectDirectory, "index.html"));
 const distIndex = read(join(distDirectory, "index.html"));
+assert.match(sourceIndex, /data-bootstrap-pending/);
+assert.match(sourceIndex, /recoverFromStaleCache/);
+assert.match(routerSource, /removeAttribute\(["']data-bootstrap-pending["']\)/);
 for (const html of [sourceIndex, distIndex]) {
   assert.match(html, /<html\s+lang=["']ko["']/i);
   assert.match(html, new RegExp(`<title>${TITLE.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}</title>`));
